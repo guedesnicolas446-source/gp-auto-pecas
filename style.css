@@ -162,3 +162,60 @@ a{color:inherit;text-decoration:none}
 .about>p{grid-column:1}
 .about-stamp{display:none}
 }
+
+/* GP - LOGO 3D COM MOVIMENTO */
+.brand-mark.gp-3d,
+.rim-center.gp-3d {
+  transform-style: preserve-3d;
+  position: relative;
+  animation: gp3DMove 2.8s ease-in-out infinite;
+  box-shadow:
+    0 4px 0 #8c6c00,
+    0 7px 12px #000,
+    inset 0 2px 5px #fff9;
+}
+
+.brand-mark.gp-3d {
+  border: 1px solid #ffe36a;
+}
+
+.rim-center.gp-3d {
+  border: 2px solid #ffe36a;
+}
+
+.brand-mark.gp-3d span,
+.rim-center.gp-3d span {
+  text-shadow:
+    1px 1px 0 #b18b00,
+    2px 2px 0 #806400,
+    3px 3px 5px #000;
+}
+
+.brand-mark.gp-3d::after,
+.rim-center.gp-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    #ffffffbb 48%,
+    transparent 75%
+  );
+  animation: gp3DShine 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes gp3DMove {
+  0%, 100% {
+    transform: perspective(400px) rotateY(-22deg) translateY(0);
+  }
+  50% {
+    transform: perspective(400px) rotateY(22deg) translateY(-7px);
+  }
+}
+
+@keyframes gp3DShine {
+  0%, 100% { transform: translateX(-120%); }
+  50% { transform: translateX(120%); }
+}

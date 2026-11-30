@@ -3,6 +3,7 @@
 html{scroll-behavior:smooth}
 body{background:#101010;color:#f7f7f4;font-family:Inter,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
+
 .header{height:88px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#101010;border-bottom:1px solid #ffffff17;position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:11px}
 .brand-mark{width:43px;height:43px;background:#f5c400;color:#101010;display:grid;place-items:center;font:900 22px 'Barlow Condensed',sans-serif;transform:skew(-7deg)}
@@ -12,6 +13,7 @@ a{color:inherit;text-decoration:none}
 .nav a:hover{color:#f5c400}
 .nav .nav-cta{padding:13px 18px;background:#f5c400;color:#111}
 .menu-toggle{display:none;background:none;color:white;border:0;font-size:26px}
+
 .hero{min-height:625px;padding:80px 7% 70px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 78% 50%,#28271f 0,transparent 42%),#111}
 .eyebrow{font-size:10px;font-weight:800;letter-spacing:2.3px;color:#b9b9b2;display:flex;align-items:center;gap:10px}
 .eyebrow span{width:22px;height:3px;background:#f5c400}
@@ -26,6 +28,7 @@ a{color:inherit;text-decoration:none}
 .text-link span{color:#f5c400;margin-left:8px}
 .hero-note{margin-top:48px;color:#777;font-size:10px;display:flex;align-items:center;gap:10px}
 .note-icon{color:#f5c400;border:1px solid #f5c400;border-radius:50%;width:19px;height:19px;display:grid;place-items:center}
+
 .hero-art{height:440px;position:relative;display:grid;place-items:center}
 .hero-glow{position:absolute;width:380px;height:380px;border-radius:50%;background:#f5c4000d;filter:blur(15px)}
 .tire{width:min(360px,78%);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#282828 0deg 3deg,#111 3deg 5deg);box-shadow:0 28px 55px #000,inset 0 0 0 14px #191919,inset 0 0 0 24px #333;display:grid;place-items:center;transform:rotate(-15deg);border:8px solid #252525}
@@ -36,6 +39,7 @@ a{color:inherit;text-decoration:none}
 .hero-tag strong{font:900 32px 'Barlow Condensed'}
 .hero-tag span{font-size:8px;font-weight:900;line-height:1.5;letter-spacing:1px}
 .hero-caption{position:absolute;bottom:15px;letter-spacing:4px;font-size:9px;color:#85857d}
+
 .ticker{height:56px;background:#f5c400;color:#111;display:flex;align-items:center;justify-content:space-around;gap:15px;padding:0 4%;font-size:10px;font-weight:900;letter-spacing:1.5px;white-space:nowrap;overflow:hidden}
 .ticker b{font-size:16px}
 .section{padding:105px 7%}
@@ -55,6 +59,7 @@ a{color:inherit;text-decoration:none}
 .service-card a{display:flex;justify-content:space-between;align-items:center;margin-top:25px;padding-top:16px;border-top:1px solid #ffffff22;font-size:10px;font-weight:800}
 .service-card a b{color:#f5c400;font-size:17px}
 .featured a b{color:#111}
+
 .products{padding:90px 7%;background:#1a1a1a;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .products h2{font-size:65px}
 .products-copy>p{color:#999;font-size:13px;line-height:1.9;max-width:430px;margin:0 0 28px}
@@ -65,11 +70,13 @@ a{color:inherit;text-decoration:none}
 .tile-icon{font-size:28px;color:#f5c400}
 .product-tile small{font-size:8px;letter-spacing:1.5px;color:#aaa}
 .product-tile strong{font:900 30px 'Barlow Condensed';letter-spacing:1px}
+
 .about{display:grid;grid-template-columns:110px 1fr 1fr;gap:30px;align-items:center}
 .about-stamp{width:90px;height:90px;border:2px solid #f5c400;border-radius:50%;display:grid;place-content:center;text-align:center;color:#f5c400;font:900 30px 'Barlow Condensed';transform:rotate(-12deg)}
 .about-stamp small{font:700 7px Inter;letter-spacing:1px;line-height:1.4}
 .about h2{font-size:55px;margin-bottom:0}
 .about>p{font-size:13px;line-height:1.9;color:#999;max-width:400px}
+
 .contact{padding:65px 7%;background:#f5c400;color:#111;display:flex;justify-content:space-between;align-items:center;gap:30px}
 .contact .eyebrow{color:#544500}
 .contact .eyebrow span{background:#111}
@@ -82,19 +89,22 @@ a{color:inherit;text-decoration:none}
 .footer .brand{color:#fff}
 .footer>span{font-size:9px}
 
-/* ANIMACAO 3D DO LOGO GP */
-.brand-mark.gp-3d{
-  position:relative;
-  transform-style:preserve-3d;
-  animation:gpLogo 3s ease-in-out infinite;
-  box-shadow:0 5px 0 #9b7900,0 9px 15px #0009,inset 0 2px 5px #fff8;
-}
+/* ANIMACAO 3D GP */
+.brand-mark.gp-3d,
 .rim-center.gp-3d{
   position:relative;
-  overflow:hidden;
   transform-style:preserve-3d;
-  animation:gpRim 3s ease-in-out infinite;
-  box-shadow:0 5px 0 #9b7900,0 8px 12px #0009,inset 0 2px 5px #fff8;
+  backface-visibility:visible;
+  will-change:transform;
+  animation:gp3DMove 3s ease-in-out infinite;
+  box-shadow:0 5px 0 #9b7900,0 9px 15px #0009,inset 0 2px 5px #fff8;
+  border:1px solid #ffe36a;
+}
+.brand-mark.gp-3d{
+  animation-name:gp3DLogo;
+}
+.rim-center.gp-3d{
+  animation-name:gp3DRim;
 }
 .brand-mark.gp-3d span,
 .rim-center.gp-3d span{
@@ -106,21 +116,22 @@ a{color:inherit;text-decoration:none}
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(115deg,transparent 25%,#ffffffbb 48%,transparent 65%);
-  animation:gpShine 3s ease-in-out infinite;
+  border-radius:inherit;
+  background:linear-gradient(110deg,transparent 20%,#ffffffbb 48%,transparent 75%);
+  animation:gp3DShine 3s ease-in-out infinite;
   pointer-events:none;
 }
-@keyframes gpLogo{
-  0%,100%{transform:skew(-7deg) perspective(500px) rotateY(-15deg) translateY(0)}
-  50%{transform:skew(-7deg) perspective(500px) rotateY(15deg) translateY(-8px)}
+@keyframes gp3DLogo{
+  0%,100%{transform:perspective(400px) skew(-7deg) rotateY(-25deg) translateY(0)}
+  50%{transform:perspective(400px) skew(-7deg) rotateY(25deg) translateY(-9px)}
 }
-@keyframes gpRim{
-  0%,100%{transform:perspective(500px) rotateY(-18deg) translateY(0)}
-  50%{transform:perspective(500px) rotateY(18deg) translateY(-5px)}
+@keyframes gp3DRim{
+  0%,100%{transform:perspective(400px) rotateY(-30deg) translateY(0) scale(1)}
+  50%{transform:perspective(400px) rotateY(30deg) translateY(-6px) scale(1.08)}
 }
-@keyframes gpShine{
-  0%,30%{transform:translateX(-120%)}
-  70%,100%{transform:translateX(120%)}
+@keyframes gp3DShine{
+  0%,100%{transform:translateX(-130%)}
+  50%{transform:translateX(130%)}
 }
 
 @media(max-width:800px){
@@ -161,61 +172,4 @@ a{color:inherit;text-decoration:none}
 .about{grid-template-columns:1fr}
 .about>p{grid-column:1}
 .about-stamp{display:none}
-}
-
-/* GP - LOGO 3D COM MOVIMENTO */
-.brand-mark.gp-3d,
-.rim-center.gp-3d {
-  transform-style: preserve-3d;
-  position: relative;
-  animation: gp3DMove 2.8s ease-in-out infinite;
-  box-shadow:
-    0 4px 0 #8c6c00,
-    0 7px 12px #000,
-    inset 0 2px 5px #fff9;
-}
-
-.brand-mark.gp-3d {
-  border: 1px solid #ffe36a;
-}
-
-.rim-center.gp-3d {
-  border: 2px solid #ffe36a;
-}
-
-.brand-mark.gp-3d span,
-.rim-center.gp-3d span {
-  text-shadow:
-    1px 1px 0 #b18b00,
-    2px 2px 0 #806400,
-    3px 3px 5px #000;
-}
-
-.brand-mark.gp-3d::after,
-.rim-center.gp-3d::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    #ffffffbb 48%,
-    transparent 75%
-  );
-  animation: gp3DShine 2.8s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes gp3DMove {
-  0%, 100% {
-    transform: perspective(400px) rotateY(-22deg) translateY(0);
-  }
-  50% {
-    transform: perspective(400px) rotateY(22deg) translateY(-7px);
-  }
-}
-
-@keyframes gp3DShine {
-  0%, 100% { transform: translateX(-120%); }
-  50% { transform: translateX(120%); }
 }
